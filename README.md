@@ -1,4 +1,4 @@
-# Praktikum 13 — Testing, Debugging, Evaluasi Performa, dan Usability — PHP OOP
+# Praktikum 13 — Testing, Debugging, Evaluasi Performa, dan Usability
 
 Aplikasi pengelolaan data barang berbasis web yang dikembangkan menggunakan PHP dengan konsep Object-Oriented Programming (OOP) dan database MySQL.
 
