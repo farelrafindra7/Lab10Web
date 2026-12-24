@@ -272,6 +272,57 @@ class Database
         return $berhasil;
     }
 
+
+public function getBarangPagination($keyword, $limit, $offset)
+{
+    $stmt = $this->conn->prepare(
+        "SELECT * FROM data_barang
+         WHERE nama LIKE ? OR kategori LIKE ?
+         ORDER BY id_barang DESC
+         LIMIT ? OFFSET ?"
+    );
+
+    $search = "%" . $keyword . "%";
+
+    $stmt->bind_param(
+        "ssii",
+        $search,
+        $search,
+        $limit,
+        $offset
+    );
+
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    $data = $result->fetch_all(MYSQLI_ASSOC);
+
+    $stmt->close();
+
+    return $data;
+}
+
+public function countBarang($keyword)
+{
+    $stmt = $this->conn->prepare(
+        "SELECT COUNT(*) AS total
+         FROM data_barang
+         WHERE nama LIKE ? OR kategori LIKE ?"
+    );
+
+    $search = "%" . $keyword . "%";
+
+    $stmt->bind_param("ss", $search, $search);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
+
+    $stmt->close();
+
+    return (int) $row['total'];
+}
+
     // =========================
     // CLOSE CONNECTION
     // =========================

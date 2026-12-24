@@ -28,6 +28,9 @@ $routes = [
 
     // Route baru Praktikum 12
     'artikel/api-demo' => __DIR__ . '/module/artikel/api-demo.php',
+
+    // Route baru Praktikum 13
+    'barang/ajax-list' => __DIR__ . '/module/barang/ajax-list.php',
 ];
 
 // Mengambil halaman dari URL
@@ -36,6 +39,7 @@ $page = $_GET['page'] ?? 'dashboard';
 // Halaman yang wajib login
 $protectedRoutes = [
     'dashboard/index',
+    'user/list',
     'user/add',
     'user/edit',
     'user/delete',

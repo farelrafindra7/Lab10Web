@@ -1,119 +1,111 @@
-# Praktikum 12 – Integrasi API dan Web Dinamis
+# Aplikasi Pengelolaan Data Barang — PHP OOP
 
-## 1. Deskripsi
-Praktikum ini merupakan pengembangan dari proyek Praktikum 10 dan Praktikum 11 dengan menambahkan integrasi API dan JavaScript Fetch untuk mengambil serta mengirim data secara dinamis.
+Aplikasi pengelolaan data barang berbasis web yang dikembangkan menggunakan PHP dengan konsep Object-Oriented Programming (OOP) dan database MySQL.
 
-## 2. Struktur File
-File yang ditambahkan:
-- `api/artikel.php` – Endpoint API untuk mengambil dan menambahkan data barang.
-- `module/artikel/api-demo.php` – Halaman untuk menampilkan data dari API.
-- `assets/js/artikel-api.js` – JavaScript Fetch untuk mengambil dan menampilkan data.
+Proyek ini merupakan pengembangan dari praktikum sebelumnya dan mencakup fitur autentikasi, CRUD data barang, pencarian, pagination, AJAX, serta API JSON.
 
-## 3. URL Endpoint API
-Alamat endpoint:
+## Fitur Aplikasi
 
-`http://localhost/Lab10_php_oop/api/artikel.php`
+- **Autentikasi pengguna:** registrasi, login, dan logout.
+- **CRUD data barang:** menambah, menampilkan, mengubah, dan menghapus data barang.
+- **Pencarian barang:** mencari berdasarkan nama atau kategori.
+- **Pagination:** membagi daftar barang menjadi beberapa halaman.
+- **AJAX:** memuat data barang tanpa memuat ulang seluruh halaman.
+- **REST-style API:** menyediakan data barang dalam format JSON.
+- **Keamanan akses:** membatasi akses halaman tertentu bagi pengguna yang belum login.
+- **Prepared Statement:** membantu melindungi query database dari SQL Injection.
 
-## 4. Method API
+## Teknologi yang Digunakan
 
-### GET
-Digunakan untuk mengambil seluruh data barang dari tabel `data_barang`.
+- PHP
+- MySQL
+- HTML
+- CSS
+- JavaScript
+- Fetch API
+- Bootstrap
+- XAMPP
+- Visual Studio Code
 
-Contoh respons:
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "id_barang": "3",
-      "nama": "HP OPPO Android (tes)",
-      "kategori": "Elektronik",
-      "harga_jual": "2300000",
-      "stok": "5"
-    }
-  ]
-}
+## Persyaratan
+
+Sebelum menjalankan aplikasi, pastikan sudah tersedia:
+
+- XAMPP atau lingkungan server PHP dan MySQL lainnya.
+- Browser seperti Google Chrome.
+- Visual Studio Code atau editor kode lainnya.
+
+## Cara Menjalankan Aplikasi
+
+1. Clone atau unduh repository ini.
+2. Letakkan folder proyek di dalam direktori `htdocs` XAMPP.
+3. Jalankan Apache dan MySQL melalui XAMPP Control Panel.
+4. Buat database sesuai konfigurasi aplikasi.
+5. Sesuaikan konfigurasi database pada file `config.php`.
+6. Pastikan tabel yang dibutuhkan sudah tersedia di database.
+7. Buka browser dan akses:
+
+   ```text
+   http://localhost/Lab10_php_oop/
+   ```
+
+## Database
+
+Aplikasi menggunakan database MySQL.
+
+Database yang digunakan dalam proyek:
+
+- `latihan1` — menyimpan data barang.
+- `latihan_oop` — digunakan untuk kebutuhan autentikasi dan pengelolaan pengguna.
+
+Sesuaikan nama database, username, password, dan host dengan konfigurasi MySQL lokal.
+
+## API Barang
+
+Aplikasi menyediakan endpoint untuk mengambil data barang dalam format JSON.
+
+**Endpoint:**
+
+```text
+http://localhost/Lab10_php_oop/api/barang-list.php
 ```
 
-### POST
-Digunakan untuk menambahkan barang baru ke database.
+**Parameter yang tersedia:**
 
-Format request JSON:
-```json
-{
-  "nama": "HP Vivo Android",
-  "kategori": "Elektronik",
-  "harga_beli": 1500000,
-  "harga_jual": 1900000,
-  "stok": 5
-}
-```
-
-Contoh respons berhasil:
-```json
-{
-  "success": true,
-  "message": "Barang berhasil ditambahkan"
-}
-```
-
-## 5. Autentikasi
-Method POST memerlukan pengguna untuk login terlebih dahulu.
-
-Autentikasi menggunakan PHP Session dengan pemeriksaan:
-
-`$_SESSION['user']`
-
-Jika pengguna belum login, API memberikan HTTP 401 Unauthorized.
-
-Method GET dapat digunakan tanpa login.
-
-## 6. Format Respons dan HTTP Status
-
-| Status | Keterangan |
+| Parameter | Keterangan |
 |---|---|
-| 200 | GET berhasil |
-| 201 | Data berhasil ditambahkan |
-| 400 | Format JSON atau input tidak valid |
-| 401 | Pengguna belum login |
-| 405 | Method tidak diizinkan |
-| 500 | Terjadi kesalahan server |
+| `page` | Nomor halaman |
+| `keyword` | Kata kunci pencarian nama atau kategori |
 
-Respons API menggunakan format JSON dengan header `Content-Type: application/json`.
+**Contoh penggunaan:**
 
-## 7. Cara Menjalankan Aplikasi
-1. Jalankan Apache dan MySQL melalui XAMPP.
-2. Pastikan database `latihan1` tersedia.
-3. Pastikan tabel `data_barang` sudah tersedia dan berisi data.
-4. Letakkan proyek di folder `htdocs` dengan nama `Lab10_php_oop`.
-5. Buka browser.
-6. Akses halaman:
+```text
+http://localhost/Lab10_php_oop/api/barang-list.php?page=1
+```
 
-`http://localhost/Lab10_php_oop/index.php?page=artikel/api-demo`
+```text
+http://localhost/Lab10_php_oop/api/barang-list.php?page=1&keyword=Samsung
+```
 
-7. Halaman akan mengambil data barang dari API menggunakan JavaScript Fetch.
+## Pengujian
 
-Untuk mengakses fitur POST, pengguna harus login terlebih dahulu.
+Pengujian aplikasi mencakup:
 
-## 8. Kendala dan Langkah Debugging
+- Pengujian fungsional fitur aplikasi.
+- Pengujian pencarian dan pagination.
+- Pengujian API dan AJAX.
+- Pengujian keamanan tampilan input.
+- Debugging dan perbaikan akses setelah logout.
+- Evaluasi performa menggunakan Chrome Lighthouse.
+- Pengujian usability.
 
-Beberapa kendala yang ditemukan selama pengerjaan:
+## Praktikum 13
 
-1. **Kesalahan URL endpoint**
-   - Penyebab: Nama folder proyek pada URL tidak sesuai.
-   - Solusi: Menyesuaikan URL menjadi `/Lab10_php_oop/`.
+Praktikum 13 berfokus pada Testing, Debugging, Evaluasi Performa, dan Usability.
 
-2. **Parse Error pada Database.php**
-   - Penyebab: Kesalahan penempatan kurung kurawal dan potongan kode yang tertinggal.
-   - Solusi: Memperbaiki susunan fungsi dan struktur class Database.
+Laporan lengkap hasil pengujian, dokumentasi perbaikan, hasil evaluasi performa, serta usability disusun dalam dokumen terpisah.
 
-3. **Pengambilan data API**
-   - Pemeriksaan dilakukan dengan membuka URL endpoint secara langsung.
-   - Hasilnya menunjukkan data barang berhasil ditampilkan dalam format JSON.
+---
 
-4. **Fetch JavaScript**
-   - Pemeriksaan dilakukan melalui halaman pemanggil API.
-   - Data barang berhasil ditampilkan pada halaman aplikasi.
-
-## 9. Kesimpulan
-Integrasi API dan JavaScript Fetch berhasil diterapkan pada proyek Praktikum 10–11. API dapat mengambil data barang dari database dan menampilkannya secara dinamis pada halaman aplikasi. Endpoint POST juga telah dibuat dengan validasi input dan autentikasi menggunakan PHP Session.
+**Repository:** Lab10_php_oop  
+**Branch:** `praktikum-13`
