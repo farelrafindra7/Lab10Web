@@ -1,4 +1,4 @@
-# Aplikasi Pengelolaan Data Barang — PHP OOP
+# Praktikum 13 — Testing, Debugging, Evaluasi Performa, dan Usability — PHP OOP
 
 Aplikasi pengelolaan data barang berbasis web yang dikembangkan menggunakan PHP dengan konsep Object-Oriented Programming (OOP) dan database MySQL.
 
@@ -98,10 +98,6 @@ Pengujian aplikasi mencakup:
 - Debugging dan perbaikan akses setelah logout.
 - Evaluasi performa menggunakan Chrome Lighthouse.
 - Pengujian usability.
-
-## Praktikum 13
-
-Praktikum 13 berfokus pada Testing, Debugging, Evaluasi Performa, dan Usability.
 
 Laporan lengkap hasil pengujian, dokumentasi perbaikan, hasil evaluasi performa, serta usability disusun dalam dokumen terpisah.
 
