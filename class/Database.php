@@ -31,11 +31,19 @@ class Database
         return $this->conn->query($sql);
     }
 
+    // =========================
+    // USER
+    // =========================
+
     public function getAllUsers()
     {
         $result = $this->conn->query(
             "SELECT id, nama, email FROM users"
         );
+
+        if (!$result) {
+            throw new RuntimeException("Gagal mengambil data user.");
+        }
 
         return $result->fetch_all(MYSQLI_ASSOC);
     }
@@ -46,8 +54,15 @@ class Database
             "INSERT INTO users (nama, email) VALUES (?, ?)"
         );
 
+        if (!$stmt) {
+            throw new RuntimeException("Gagal menyiapkan query.");
+        }
+
         $stmt->bind_param("ss", $nama, $email);
-        return $stmt->execute();
+        $berhasil = $stmt->execute();
+        $stmt->close();
+
+        return $berhasil;
     }
 
     public function deleteUser($id)
@@ -56,11 +71,70 @@ class Database
             "DELETE FROM users WHERE id = ?"
         );
 
+        if (!$stmt) {
+            throw new RuntimeException("Gagal menyiapkan query.");
+        }
+
         $stmt->bind_param("i", $id);
-        return $stmt->execute();
+        $berhasil = $stmt->execute();
+        $stmt->close();
+
+        return $berhasil;
     }
 
-    
+    public function findUserByEmail($email)
+    {
+        $stmt = $this->conn->prepare(
+            "SELECT id, nama, email, password_hash, role
+            FROM users WHERE email = ? LIMIT 1"
+        );
+
+        if (!$stmt) {
+            throw new RuntimeException("Gagal menyiapkan query.");
+        }
+
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        $user = $result->fetch_assoc();
+
+        $stmt->close();
+
+        return $user ?: null;
+    }
+
+    public function registerUser($nama, $email, $passwordHash)
+    {
+        $role = "user";
+
+        $stmt = $this->conn->prepare(
+            "INSERT INTO users (nama, email, password_hash, role)
+            VALUES (?, ?, ?, ?)"
+        );
+
+        if (!$stmt) {
+            throw new RuntimeException("Gagal menyiapkan query.");
+        }
+
+        $stmt->bind_param(
+            "ssss",
+            $nama,
+            $email,
+            $passwordHash,
+            $role
+        );
+
+        $berhasil = $stmt->execute();
+        $stmt->close();
+
+        return $berhasil;
+    }
+
+    // =========================
+    // BARANG
+    // =========================
+
     public function getAllBarang()
     {
         $result = $this->conn->query(
@@ -73,7 +147,6 @@ class Database
 
         return $result->fetch_all(MYSQLI_ASSOC);
     }
-
 
     public function getBarangById($id)
     {
@@ -95,7 +168,6 @@ class Database
 
         return $barang;
     }
-
 
     public function updateBarang($id, $nama, $kategori, $gambar, $harga_beli, $harga_jual, $stok)
     {
@@ -127,7 +199,6 @@ class Database
         return $berhasil;
     }
 
-
     public function deleteBarang($id)
     {
         $stmt = $this->conn->prepare(
@@ -145,7 +216,6 @@ class Database
 
         return $berhasil;
     }
-
 
     public function insertBarang($nama, $kategori, $gambar, $harga_beli, $harga_jual, $stok)
     {
@@ -175,45 +245,40 @@ class Database
         return $berhasil;
     }
 
-        public function close()
+    public function insertBarangAPI($nama, $kategori, $harga_beli, $harga_jual, $stok)
+    {
+        $stmt = $this->conn->prepare(
+            "INSERT INTO data_barang
+            (nama, kategori, gambar, harga_beli, harga_jual, stok)
+            VALUES (?, ?, '', ?, ?, ?)"
+        );
+
+        if (!$stmt) {
+            throw new RuntimeException("Gagal menyiapkan query.");
+        }
+
+        $stmt->bind_param(
+            "ssddi",
+            $nama,
+            $kategori,
+            $harga_beli,
+            $harga_jual,
+            $stok
+        );
+
+        $berhasil = $stmt->execute();
+        $stmt->close();
+
+        return $berhasil;
+    }
+
+    // =========================
+    // CLOSE CONNECTION
+    // =========================
+
+    public function close()
     {
         $this->conn->close();
     }
-
-    public function findUserByEmail($email)
-{
-    $stmt = $this->conn->prepare(
-        "SELECT id, nama, email, password_hash, role
-        FROM users WHERE email = ? LIMIT 1"
-    );
-
-    $stmt->bind_param("s", $email);
-    $stmt->execute();
-
-    $result = $stmt->get_result();
-
-    return $result->fetch_assoc() ?: null;
-}
-
-    public function registerUser($nama, $email, $passwordHash)
-    {
-        $role = "user";
-
-    $stmt = $this->conn->prepare(
-        "INSERT INTO users (nama, email, password_hash, role)
-        VALUES (?, ?, ?, ?)"
-    );
-
-    $stmt->bind_param(
-        "ssss",
-        $nama,
-        $email,
-        $passwordHash,
-        $role
-    );
-
-    return $stmt->execute();
-}
-
 }
 ?>

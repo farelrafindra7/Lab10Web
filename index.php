@@ -25,6 +25,9 @@ $routes = [
     'dashboard/index' => __DIR__ . '/module/dashboard/index.php',
     'user/profile' => __DIR__ . '/module/user/profile.php',
     'admin/manage' => __DIR__ . '/module/admin/manage.php',
+
+    // Route baru Praktikum 12
+    'artikel/api-demo' => __DIR__ . '/module/artikel/api-demo.php',
 ];
 
 // Mengambil halaman dari URL
